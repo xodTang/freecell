@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="linen" data-card-face="minimal" data-card-radius="soft" data-four-color="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>FreeCell Minimal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud__left">
+        <button class="seed-pill" id="btnSeedModal" type="button" title="시드 관리 및 변경">
+          <span class="seed-pill__label">SEED</span>
+          <span class="seed-pill__value" id="hudSeedValue">#1</span>
+        </button>
+        <button class="icon-btn-sm" id="btnBookmarkSeed" type="button" aria-label="현재 시드 저장">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="hud__stats">
+        <div class="hud-stat">
+          <span class="hud-stat__label">Moves</span>
+          <span class="hud-stat__val" id="hudMoves">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-stat__label">Time</span>
+          <span class="hud-stat__val" id="hudTime">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Board -->
+    <main class="board" id="board">
+      <section class="top-cells" aria-label="FreeCells and Foundations">
+        <div class="slot slot--freecell" data-zone="freecell" data-index="0"></div>
+        <div class="slot slot--freecell" data-zone="freecell" data-index="1"></div>
+        <div class="slot slot--freecell" data-zone="freecell" data-index="2"></div>
+        <div class="slot slot--freecell" data-zone="freecell" data-index="3"></div>
+        <div class="top-cells__spacer" aria-hidden="true"></div>
+        <div class="slot slot--foundation" data-zone="foundation" data-suit="S" data-suit-symbol="♠"></div>
+        <div class="slot slot--foundation" data-zone="foundation" data-suit="H" data-suit-symbol="♥"></div>
+        <div class="slot slot--foundation" data-zone="foundation" data-suit="C" data-suit-symbol="♣"></div>
+        <div class="slot slot--foundation" data-zone="foundation" data-suit="D" data-suit-symbol="♦"></div>
+      </section>
+
+      <section class="tableau" id="tableau" aria-label="Tableau Columns">
+        <div class="column" data-zone="tableau" data-index="0"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="1"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="2"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="3"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="4"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="5"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="6"><div class="column__empty-slot"></div></div>
+        <div class="column" data-zone="tableau" data-index="7"><div class="column__empty-slot"></div></div>
+      </section>
+
+      <div class="autocomplete-bar" id="autocompleteBar">
+        <button class="autocomplete-btn" id="btnAutoComplete" type="button">
+          <span>자동 완성</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Action Dock -->
+    <nav class="dock" aria-label="Game Controls">
+      <button class="dock-btn" id="btnUndo" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14L4 9l5-5"></path>
+          <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+        </svg>
+        <span>되돌리기</span>
+      </button>
+      <button class="dock-btn" id="btnHint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"></path>
+          <path d="M10 22h4"></path>
+          <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+        </svg>
+        <span>힌트</span>
+      </button>
+      <button class="dock-btn" id="btnNewMenu" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="14" height="18" rx="2"></rect>
+          <path d="M17 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9"></path>
+        </svg>
+        <span>게임</span>
+      </button>
+      <button class="dock-btn" id="btnLeaderboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path>
+        </svg>
+        <span>리더보드</span>
+      </button>
+      <button class="dock-btn" id="btnSettings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>설정</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Drag & Floating Layers -->
+  <div class="drag-layer" id="dragLayer"></div>
+  <canvas class="victory-canvas" id="victoryCanvas"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal: Game & Seeds -->
+  <div class="modal-backdrop" id="modalGame" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-labelledby="modalGameTitle">
+      <div class="sheet__handle"></div>
+      <div class="sheet__header">
+        <h2 class="sheet__title" id="modalGameTitle">게임 및 시드(Seed)</h2>
+        <button class="sheet__close" data-close-modal="modalGame" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet__body">
+        <div class="input-row">
+          <button class="btn btn--primary" style="flex:1" id="btnRandomDeal" type="button">새 랜덤 게임</button>
+          <button class="btn btn--secondary" style="flex:1" id="btnRestartSeed" type="button">현재 시드 재시작</button>
+        </div>
+
+        <div>
+          <div class="section-label">현재 시드 저장 / 복사</div>
+          <div class="input-row" style="margin-bottom: 8px;">
+            <input class="text-input" id="inputSeedNote" type="text" maxlength="60" placeholder="메모 입력 (예: 어려움, 주말 재도전)" />
+            <button class="btn btn--secondary" id="btnSaveSeedWithNote" type="button">저장</button>
+          </div>
+          <div class="input-row">
+            <button class="btn btn--secondary btn--full" id="btnCopySeed" type="button">현재 시드 번호 복사</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">시드 번호로 플레이</div>
+          <div class="input-row">
+            <input class="text-input" id="inputCustomSeed" type="text" maxlength="32" placeholder="예: 11982 또는 문자열" />
+            <button class="btn btn--primary" id="btnPlayCustomSeed" type="button">플레이</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">저장된 시드 목록 (<span id="savedSeedsCount">0</span>)</div>
+          <div class="card-list" id="savedSeedsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Leaderboard -->
+  <div class="modal-backdrop" id="modalLeaderboard" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-labelledby="modalLeaderboardTitle">
+      <div class="sheet__handle"></div>
+      <div class="sheet__header">
+        <h2 class="sheet__title" id="modalLeaderboardTitle">리더보드</h2>
+        <button class="sheet__close" data-close-modal="modalLeaderboard" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet__body">
+        <div class="stats-summary" id="statsSummary"></div>
+
+        <div class="segmented" id="leaderboardSortTabs">
+          <button class="segmented__btn is-active" data-sort="recent" type="button">최신순</button>
+          <button class="segmented__btn" data-sort="time" type="button">최단 시간</button>
+          <button class="segmented__btn" data-sort="moves" type="button">최소 이동</button>
+        </div>
+
+        <div class="card-list" id="leaderboardList"></div>
+
+        <button class="btn btn--danger btn--full" id="btnClearLeaderboard" type="button">기록 전체 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Settings & Appearance -->
+  <div class="modal-backdrop" id="modalSettings" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-labelledby="modalSettingsTitle">
+      <div class="sheet__handle"></div>
+      <div class="sheet__header">
+        <h2 class="sheet__title" id="modalSettingsTitle">테마 및 설정</h2>
+        <button class="sheet__close" data-close-modal="modalSettings" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet__body">
+        <div>
+          <div class="section-label">보드 테마</div>
+          <div class="theme-grid" id="themeGrid">
+            <button class="theme-swatch" data-theme-val="linen" type="button">
+              <div class="theme-swatch__circle" style="background:#f4f1ea;"></div>
+              <span>리넨</span>
+            </button>
+            <button class="theme-swatch" data-theme-val="sage" type="button">
+              <div class="theme-swatch__circle" style="background:#e6ece7;"></div>
+              <span>세이지</span>
+            </button>
+            <button class="theme-swatch" data-theme-val="emerald" type="button">
+              <div class="theme-swatch__circle" style="background:#1b4335;"></div>
+              <span>펠트</span>
+            </button>
+            <button class="theme-swatch" data-theme-val="slate" type="button">
+              <div class="theme-swatch__circle" style="background:#0e1014;"></div>
+              <span>다크</span>
+            </button>
+            <button class="theme-swatch" data-theme-val="navy" type="button">
+              <div class="theme-swatch__circle" style="background:#162033;"></div>
+              <span>네이비</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">카드 서체 스타일</div>
+          <div class="segmented" id="cardFaceGroup">
+            <button class="segmented__btn" data-face-val="minimal" type="button">미니멀</button>
+            <button class="segmented__btn" data-face-val="classic" type="button">클래식</button>
+            <button class="segmented__btn" data-face-val="bold" type="button">볼드</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">카드 모서리</div>
+          <div class="segmented" id="cardRadiusGroup">
+            <button class="segmented__btn" data-radius-val="sharp" type="button">샤프</button>
+            <button class="segmented__btn" data-radius-val="soft" type="button">소프트</button>
+            <button class="segmented__btn" data-radius-val="pill" type="button">라운드</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">카드 뒷면 패턴</div>
+          <div class="back-grid" id="cardBackGroup">
+            <button class="back-option" data-back-val="geometric" type="button">
+              <div class="card-back-swatch" data-back="geometric"></div>
+              <span>기하학</span>
+            </button>
+            <button class="back-option" data-back-val="dots" type="button">
+              <div class="card-back-swatch" data-back="dots"></div>
+              <span>도트</span>
+            </button>
+            <button class="back-option" data-back-val="lines" type="button">
+              <div class="card-back-swatch" data-back="lines"></div>
+              <span>스트라이프</span>
+            </button>
+            <button class="back-option" data-back-val="monogram" type="button">
+              <div class="card-back-swatch" data-back="monogram"></div>
+              <span>그라데이션</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">플레이 옵션</div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div class="toggle-row__info">
+                <span class="toggle-row__title">4색 카드 덱 (Four-Color)</span>
+                <span class="toggle-row__desc">다이아몬드(파랑), 클로버(초록) 구분</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="optFourColor" />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-row__info">
+                <span class="toggle-row__title">원탭 자동 이동</span>
+                <span class="toggle-row__desc">카드 탭 시 최적 위치로 즉시 이동</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="optTapAutoMove" />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-row__info">
+                <span class="toggle-row__title">안전 자동 올리기</span>
+                <span class="toggle-row__desc">필요 없는 낮은 카드를 홈으로 자동 이동</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="optSafeAutoMove" />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-row__info">
+                <span class="toggle-row__title">효과음</span>
+                <span class="toggle-row__desc">부드러운 카드 터치 사운드</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="optSound" />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-row__info">
+                <span class="toggle-row__title">진동 피드백 (Android)</span>
+                <span class="toggle-row__desc">카드 이동 시 미세한 햅틱 진동</span>
+              </div>
+              <span class="switch">
+                <input type="checkbox" id="optHaptics" />
+                <span class="switch__track"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Victory -->
+  <div class="modal-backdrop" id="modalVictory" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-labelledby="modalVictoryTitle">
+      <div class="sheet__handle"></div>
+      <div class="sheet__header">
+        <h2 class="sheet__title" id="modalVictoryTitle">클리어!</h2>
+        <button class="sheet__close" data-close-modal="modalVictory" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet__body">
+        <div class="victory-hero">
+          <p class="victory-hero__title">모든 카드를 정리했습니다</p>
+          <p class="victory-hero__sub">리더보드에 기록이 저장되었습니다 · Seed <strong id="winSeedText">#1</strong></p>
+        </div>
+
+        <div class="victory-stats">
+          <div class="stat-box">
+            <div class="stat-box__val" id="winTimeText">00:00</div>
+            <div class="stat-box__lbl">소요 시간</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__val" id="winMovesText">0</div>
+            <div class="stat-box__lbl">이동 횟수</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__val" id="winStreakText">1</div>
+            <div class="stat-box__lbl">현재 연승</div>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <button class="btn btn--primary" style="flex:1" id="btnWinNewGame" type="button">새 게임 시작</button>
+          <button class="btn btn--secondary" style="flex:1" id="btnWinLeaderboard" type="button">리더보드 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Deadlock -->
+  <div class="modal-backdrop" id="modalDeadlock" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-labelledby="modalDeadlockTitle">
+      <div class="sheet__handle"></div>
+      <div class="sheet__header">
+        <h2 class="sheet__title" id="modalDeadlockTitle">이동 가능한 수 없음</h2>
+        <button class="sheet__close" data-close-modal="modalDeadlock" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet__body">
+        <p style="margin:0;font-size:14px;opacity:0.78;">더 이상 유효한 이동이 없습니다. 되돌리거나 시드를 저장하고 새 게임을 시작할 수 있습니다.</p>
+        <div class="input-row">
+          <button class="btn btn--secondary" style="flex:1" id="btnDeadlockUndo" type="button">한 수 되돌리기</button>
+          <button class="btn btn--secondary" style="flex:1" id="btnDeadlockSave" type="button">시드 저장</button>
+        </div>
+        <div class="input-row">
+          <button class="btn btn--secondary" style="flex:1" id="btnDeadlockRestart" type="button">시드 재시작</button>
+          <button class="btn btn--primary" style="flex:1" id="btnDeadlockNew" type="button">새 게임</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="js/rng.js"></script>
+  <script defer src="js/freecell.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

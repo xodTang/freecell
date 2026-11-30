@@ -1,0 +1,19 @@
+{
+  "name": "FreeCell Minimal",
+  "short_name": "FreeCell",
+  "description": "Minimalist offline FreeCell solitaire for mobile and desktop",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

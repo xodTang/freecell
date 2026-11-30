@@ -1,0 +1,190 @@
+/* ============================================================
+   Minimalist Themes & Card Appearance Tokens
+   ============================================================ */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --font-serif: Georgia, "Times New Roman", "Noto Serif KR", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Default: Linen */
+  --bg-board: #f4f1ea;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #ece8df;
+  --text-board: #1c1d20;
+  --text-board-muted: #706d65;
+  --border-subtle: rgba(28, 29, 32, 0.1);
+  --slot-bg: rgba(28, 29, 32, 0.045);
+  --slot-border: rgba(28, 29, 32, 0.12);
+
+  --accent: #2d5a4c;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(45, 90, 76, 0.12);
+
+  --card-bg: #ffffff;
+  --card-border: #dcd7cc;
+  --card-shadow: 0 1px 2px rgba(20, 20, 20, 0.08), 0 1px 0 rgba(20, 20, 20, 0.04);
+  --card-shadow-lift: 0 14px 28px rgba(18, 20, 24, 0.22), 0 4px 10px rgba(18, 20, 24, 0.12);
+  --card-radius: 8px;
+
+  --suit-spade: #1d1f23;
+  --suit-heart: #d63a41;
+  --suit-club: #1d1f23;
+  --suit-diamond: #d63a41;
+
+  --card-back-a: #2d5a4c;
+  --card-back-b: #224439;
+}
+
+/* Theme: Sage */
+[data-theme="sage"] {
+  --bg-board: #e6ece7;
+  --bg-surface: #f9fbf9;
+  --bg-surface-alt: #dce5de;
+  --text-board: #19241e;
+  --text-board-muted: #5a6c62;
+  --border-subtle: rgba(25, 36, 30, 0.1);
+  --slot-bg: rgba(25, 36, 30, 0.05);
+  --slot-border: rgba(25, 36, 30, 0.13);
+  --accent: #245e47;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(36, 94, 71, 0.13);
+  --card-bg: #ffffff;
+  --card-border: #cfd9d1;
+  --card-back-a: #245e47;
+  --card-back-b: #1a4735;
+}
+
+/* Theme: Emerald Felt */
+[data-theme="emerald"] {
+  --bg-board: #1b4335;
+  --bg-surface: #f8f7f3;
+  --bg-surface-alt: #e8e5dd;
+  --text-board: #f1f5f2;
+  --text-board-muted: #a6c3b6;
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --slot-bg: rgba(255, 255, 255, 0.07);
+  --slot-border: rgba(255, 255, 255, 0.17);
+  --accent: #7ce0b6;
+  --accent-contrast: #102a20;
+  --accent-soft: rgba(124, 224, 182, 0.16);
+  --card-bg: #fcfbf8;
+  --card-border: #d5d0c5;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+  --card-back-a: #205240;
+  --card-back-b: #163a2d;
+}
+
+/* Theme: Midnight Slate (OLED Dark) */
+[data-theme="slate"] {
+  --bg-board: #0e1014;
+  --bg-surface: #181c23;
+  --bg-surface-alt: #222731;
+  --text-board: #edf0f5;
+  --text-board-muted: #8a93a4;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --slot-bg: rgba(255, 255, 255, 0.045);
+  --slot-border: rgba(255, 255, 255, 0.11);
+  --accent: #78aef9;
+  --accent-contrast: #0c121e;
+  --accent-soft: rgba(120, 174, 249, 0.16);
+
+  --card-bg: #eef0f4;
+  --card-border: #cfd5df;
+  --card-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  --card-shadow-lift: 0 16px 32px rgba(0, 0, 0, 0.65);
+
+  --suit-spade: #181a1f;
+  --suit-heart: #d63a41;
+  --suit-club: #181a1f;
+  --suit-diamond: #d63a41;
+
+  --card-back-a: #293244;
+  --card-back-b: #1c2330;
+}
+
+/* Theme: Deep Navy */
+[data-theme="navy"] {
+  --bg-board: #162033;
+  --bg-surface: #f7f8fa;
+  --bg-surface-alt: #e7ebf2;
+  --text-board: #eef2f8;
+  --text-board-muted: #98a8c5;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --slot-bg: rgba(255, 255, 255, 0.07);
+  --slot-border: rgba(255, 255, 255, 0.16);
+  --accent: #8cb9ff;
+  --accent-contrast: #101828;
+  --accent-soft: rgba(140, 185, 255, 0.18);
+  --card-bg: #ffffff;
+  --card-border: #d4d9e3;
+  --card-shadow: 0 2px 4px rgba(4, 10, 24, 0.25);
+  --card-back-a: #243554;
+  --card-back-b: #19263e;
+}
+
+/* Four-color deck override */
+[data-four-color="true"] {
+  --suit-diamond: #2563eb;
+  --suit-club: #15803d;
+}
+
+/* Card Corner Radius Options */
+[data-card-radius="sharp"] {
+  --card-radius: 3px;
+}
+
+[data-card-radius="soft"] {
+  --card-radius: 8px;
+}
+
+[data-card-radius="pill"] {
+  --card-radius: 12px;
+}
+
+/* Card Face Typography Styles */
+[data-card-face="classic"] .card__rank {
+  font-family: var(--font-serif);
+}
+
+[data-card-face="bold"] .card__rank {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* Card Back Patterns */
+.card-back-swatch[data-back="geometric"],
+.card--back[data-back="geometric"] {
+  background-color: var(--card-back-a);
+  background-image:
+    linear-gradient(135deg, var(--card-back-b) 25%, transparent 25%),
+    linear-gradient(225deg, var(--card-back-b) 25%, transparent 25%),
+    linear-gradient(45deg, var(--card-back-b) 25%, transparent 25%),
+    linear-gradient(315deg, var(--card-back-b) 25%, var(--card-back-a) 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+}
+
+.card-back-swatch[data-back="dots"],
+.card--back[data-back="dots"] {
+  background-color: var(--card-back-a);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+  background-size: 10px 10px;
+}
+
+.card-back-swatch[data-back="lines"],
+.card--back[data-back="lines"] {
+  background-color: var(--card-back-a);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--card-back-b),
+    var(--card-back-b) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.card-back-swatch[data-back="monogram"],
+.card--back[data-back="monogram"] {
+  background: radial-gradient(circle at center, var(--card-back-a) 0%, var(--card-back-b) 100%);
+}
